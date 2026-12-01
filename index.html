@@ -668,8 +668,7 @@ function renderSend(msg){
     }
   }
 }
-var GAS_URL='https://script.google.com/macros/s/AKfycbz0KIc4Vrma_ygLRhiGxr3Z6Zd-W7tuRRT5z2bFYSPIBA-6ee38KWZtePQDyujuE_qk/exec
-'; // URL Web App Apps Script (berakhiran /exec)
+var GAS_URL='https://script.google.com/macros/s/AKfycbz0KIc4Vrma_ygLRhiGxr3Z6Zd-W7tuRRT5z2bFYSPIBA-6ee38KWZtePQDyujuE_qk/exec'; // URL Web App Apps Script (berakhiran /exec)
 function onSent(r){S.sent=true;S.skor=(r&&r.skor!=null)?r.skor:null;save();renderSend();}
 function onFail(){
   var wait=Math.min(20,3*sendTries);renderSend('Gagal terhubung. Mencoba lagi dalam '+wait+' detik… jangan tutup halaman ini.');
