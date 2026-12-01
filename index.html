@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>English Proficiency Test B1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#F1F4F7; --surface:#FFFFFF; --ink:#16202A; --muted:#566371; --line:#D6DDE5;
+  --accent:#0F5C8A; --accent-ink:#FFFFFF; --accent-soft:#E2EFF7;
+  --ok:#1B7F4B; --ok-soft:#DDF3E6; --warn:#9A5B00; --warn-soft:#FFF0D2; --bad:#B3261E; --bad-soft:#FBE3E1;
+  --shadow:0 1px 2px rgba(20,32,42,.06),0 4px 16px rgba(20,32,42,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F161D; --surface:#17212B; --ink:#E6ECF2; --muted:#9AA8B6; --line:#2C3A47;
+  --accent:#5DB1E6; --accent-ink:#0B1620; --accent-soft:#182F40;
+  --ok:#5CD08F; --ok-soft:#163626; --warn:#F2B455; --warn-soft:#3A2B10; --bad:#FF8A80; --bad-soft:#40201E;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.3); color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);
+  line-height:1.55;font-size:16px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input[type=text]{-webkit-user-select:text;user-select:text}
+h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.page{max-width:1120px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;box-shadow:var(--shadow)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:10px 16px;font-weight:700}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* start */
+.start{max-width:640px;margin:24px auto 0;display:grid;gap:18px}
+.start h1{font-size:1.7rem}
+.meta{color:var(--muted);margin:4px 0 0}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.rules li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.rules .ic{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:.92rem}
+.field input{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.fields{grid-template-columns:1fr}}
+.agree{display:flex;gap:10px;align-items:flex-start}
+.agree input{margin-top:5px;width:18px;height:18px}
+.note{padding:10px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.92rem}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1120px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.bar .ttl{font-weight:700;margin-right:auto;min-width:0}
+.bar .ttl small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.5rem;padding:2px 12px;border-radius:8px;background:var(--accent-soft);color:var(--accent);letter-spacing:.02em}
+.timer.low{background:var(--warn-soft);color:var(--warn)}
+.timer.crit{background:var(--bad-soft);color:var(--bad)}
+.viol{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.dots{display:flex;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);display:block}
+.dots i.on{background:var(--bad);border-color:var(--bad)}
+
+/* layout */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start;margin-top:18px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.qarea{display:grid;gap:16px;min-width:0}
+.qarea.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:1000px){.qarea.split{grid-template-columns:minmax(0,1fr)}}
+.text{background:var(--accent-soft);border-color:transparent}
+.text h3{font-size:1rem;margin-bottom:10px;color:var(--accent)}
+.text p{margin:0 0 10px}
+.text .help{font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+.part{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:12px}
+.qnum{font-weight:700;font-size:1.05rem}
+.tag{font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.prompt{font-size:1.06rem;font-weight:700;margin:0 0 12px}
+.ctx{background:var(--bg);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 14px}
+.ctx p{margin:0 0 6px}.ctx p:last-child{margin:0}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer;background:var(--surface)}
+.opt:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .k{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.3em}
+.hint.bad{color:var(--bad)}
+.tf{display:grid;gap:8px}
+.tfrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:9px}
+.tfrow .st{min-width:0}
+.seg{display:flex;gap:6px}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:7px 14px;border:1.5px solid var(--line);border-radius:8px;font-weight:700;min-width:74px;text-align:center}
+.seg input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.seg label:has(input:focus-visible) span{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:520px){.tfrow{grid-template-columns:1fr}}
+.pool{display:grid;gap:6px;margin:0 0 14px;padding:12px;border:1px dashed var(--line);border-radius:9px;background:var(--bg)}
+.pool div{display:grid;grid-template-columns:26px 1fr;gap:8px}
+.pool b{color:var(--accent)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px}
+.mrow select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+@media(max-width:520px){.mrow{grid-template-columns:1fr}}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.flag{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 10px;font-weight:700;font-size:.85rem;margin-left:auto}
+.flag.on{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* side */
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);display:grid;gap:12px}
+@media(max-width:900px){.side{position:static}}
+.side h3{font-size:.95rem;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.grid button{aspect-ratio:1;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.82rem;padding:0;position:relative;font-variant-numeric:tabular-nums}
+.grid button.half{background:var(--accent-soft);border-color:var(--accent-soft)}
+.grid button.done{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.grid button.cur{outline:3px solid var(--ink);outline-offset:1px}
+.grid button.fl::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--warn);border:2px solid var(--surface)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--line)}
+.legend .d{background:var(--accent);border-color:var(--accent)}.legend .p{background:var(--accent-soft)}
+.progress{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;background:var(--accent);width:0}
+
+/* modal */
+.back{position:fixed;inset:0;z-index:100;background:rgba(10,16,22,.72);display:grid;place-items:center;padding:16px;backdrop-filter:blur(6px)}
+.modal{width:min(520px,100%);background:var(--surface);border-radius:12px;padding:24px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.modal h2{font-size:1.25rem;margin-bottom:10px}
+.modal.warn{border-top:6px solid var(--warn)}.modal.bad{border-top:6px solid var(--bad)}.modal.info{border-top:6px solid var(--accent)}
+.modal p{margin:0 0 10px}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.chance{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--bad-soft);color:var(--bad);font-weight:700;font-size:.88rem}
+
+/* end */
+.end{max-width:620px;margin:32px auto 0;display:grid;gap:16px}
+.end h1{font-size:1.6rem}
+.status{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.status.ok{background:var(--ok-soft);color:var(--ok)}.status.bad{background:var(--bad-soft);color:var(--bad)}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:700}
+textarea.bk{width:100%;min-height:90px;font:12px/1.4 ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);-webkit-user-select:text;user-select:text}
+</style>
+</head>
+<body class="notranslate" translate="no">
+<span id="canary" class="sr">English Proficiency Test</span>
+
+<!-- START -->
+<main id="start" class="page" hidden>
+  <div class="start">
+    <div>
+      <h1>English Proficiency Test</h1>
+      <p class="meta">Level B1 · Grade XII · 32 soal · 75 menit</p>
+    </div>
+    <section class="card" aria-labelledby="rt">
+      <h2 id="rt" style="font-size:1.05rem;margin-bottom:12px">Aturan tes</h2>
+      <ul class="rules">
+        <li><span class="ic">75</span><span>Waktu pengerjaan <b>75 menit</b>. Waktu terus berjalan walau halaman ditutup.</span></li>
+        <li><span class="ic">✕</span><span>Dilarang membuka tab lain, berpindah tab, atau berpindah ke aplikasi/jendela lain.</span></li>
+        <li><span class="ic">✕</span><span>Dilarang memakai terjemahan otomatis (auto-translate) di browser.</span></li>
+        <li><span class="ic">3</span><span>Anda mendapat <b>3 peringatan</b>. Pada <b>pelanggaran ke-4</b>, tes otomatis diselesaikan dan jawaban langsung dikirim.</span></li>
+        <li><span class="ic">!</span><span>Memuat ulang atau menutup halaman saat tes berjalan juga dihitung pelanggaran.</span></li>
+      </ul>
+    </section>
+    <section class="card">
+      <div class="fields">
+        <div class="field"><label for="nm">Nama lengkap</label><input id="nm" type="text" autocomplete="off" maxlength="80"></div>
+        <div class="field"><label for="kl">Kelas / No. absen</label><input id="kl" type="text" autocomplete="off" maxlength="40" placeholder="contoh: XII IPA 2 / 14"></div>
+      </div>
+      <label class="agree" style="margin-top:16px"><input id="ag" type="checkbox"><span>Saya sudah membaca aturan dan setuju mengerjakan tes secara jujur.</span></label>
+      <div id="tr-note" class="note" style="margin-top:14px" hidden>Terjemahan otomatis aktif. Pilih “Tampilkan versi asli” atau matikan terjemahan, lalu tombol Mulai akan aktif.</div>
+      <div id="serr" class="err" role="alert"></div>
+      <button id="go" class="btn primary" style="width:100%;margin-top:6px">Mulai tes</button>
+    </section>
+  </div>
+</main>
+
+<!-- TEST -->
+<div id="test" hidden>
+  <header class="bar">
+    <div class="bar-in">
+      <div class="ttl">English Proficiency Test B1<small id="who"></small></div>
+      <div class="viol" title="Pelanggaran"><span>Peringatan</span><span class="dots" id="dots"><i></i><i></i><i></i></span></div>
+      <div class="timer" id="timer" role="timer" aria-label="Sisa waktu">75:00</div>
+    </div>
+  </header>
+  <div class="page">
+    <div class="main">
+      <div id="qarea" class="qarea"></div>
+      <aside class="side">
+        <section class="card" style="padding:16px">
+          <h3>Navigasi soal</h3>
+          <div class="progress"><i id="pbar"></i></div>
+          <div class="hint" id="ptxt" style="margin:0 0 10px"></div>
+          <div class="grid" id="grid"></div>
+          <div class="legend"><span><i class="d"></i>Lengkap</span><span><i class="p"></i>Sebagian</span><span><i></i>Kosong</span></div>
+        </section>
+        <button id="fin" class="btn primary">Selesai &amp; kirim jawaban</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- END -->
+<main id="end" class="page" hidden>
+  <div class="end">
+    <h1 id="end-h"></h1>
+    <div id="end-st" class="status"></div>
+    <section class="card">
+      <dl class="kv" id="end-kv"></dl>
+      <p id="end-msg" style="margin:14px 0 0"></p>
+    </section>
+    <section class="card" id="bk" hidden>
+      <p style="margin:0 0 8px"><b>Cadangan jawaban.</b> Jika pengiriman terus gagal, salin kode ini dan kirim ke guru.</p>
+      <textarea id="bk-t" class="bk" readonly></textarea>
+      <div style="display:flex;gap:10px;margin-top:10px"><button id="bk-c" class="btn">Salin kode</button><button id="bk-r" class="btn primary">Kirim ulang</button></div>
+    </section>
+  </div>
+</main>
+
+<div id="back" class="back" hidden role="presentation"><div id="modal" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="m-t" aria-describedby="m-b" tabindex="-1">
+  <h2 id="m-t"></h2><div id="m-b"></div><div class="acts" id="m-a"></div></div></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= KONFIGURASI ================= */
+var DURATION = 75*60;          // detik
+var MAX_WARN = 3;              // peringatan; pelanggaran ke-(MAX_WARN+1) = selesai otomatis
+var STORE = 'ept_b1_xii_v1';
+var CANARY = 'English Proficiency Test';
+
+/* ================= BANK SOAL (tanpa kunci jawaban) ================= */
+var TEXTS = {
+ t1:{title:'Text 1 (Questions 1–3): Climate Change',p:[
+  'Climate change is one of the biggest problems of our time. The Earth is getting warmer, and this causes strong storms, long dry seasons and floods in many countries. Scientists say that we must act quickly, or the situation will become much worse.',
+  'The main cause is the gas that comes from burning coal, oil and gas. Cutting down forests also makes the problem bigger, because trees take in carbon dioxide from the air. Some countries have promised to produce less gas, but they are moving too slowly.',
+  'Small actions, such as saving electricity or walking to school, are useful. However, they are not enough. Governments and big companies must use more solar and wind energy and protect forests. We cannot wait any longer.']},
+ t2:{title:'Text 2 (Questions 4–6): Artificial Intelligence in Our Daily Life',p:[
+  'Artificial intelligence, or AI, is now part of our daily life. We use it when we ask a phone for directions or when a video app suggests a film to watch. Ten years ago, many people thought this was possible only in science-fiction movies.',
+  'AI has many benefits. In hospitals, doctors can use AI to find diseases early. In schools, some apps give students exercises that fit their level.',
+  'However, there are also problems. Some people worry that AI will take their jobs, because machines can do some work faster than humans. Others say that AI can be unfair if it learns from wrong or incomplete information.',
+  'AI is a useful tool, but we need to use it carefully.']},
+ t3:{title:'Text 3 (Questions 7–9): Freelance Work and the Gig Economy',p:[
+  'More and more people today work as freelancers. They do short jobs for different customers instead of working for one company. Apps such as Upwork and Uber make it easy to find this kind of work, which is sometimes called the “gig economy”.',
+  'Many freelancers like this way of working. They can choose their own working hours and decide where to work. Some of them also say that they feel like their own boss.',
+  'However, freelance work is not always easy. Freelancers usually do not get health insurance or paid holidays. Their income can change from month to month, so it is difficult to plan for the future.',
+  'Because of this, some governments are thinking about new rules to protect freelancers. The rules should keep the freedom of this work and make life safer for workers.']},
+ t4:{title:'Text 4 (Questions 10–12): The Hidden Cost of Fast Fashion',p:[
+  'Fast fashion means cheap clothes that are made quickly to copy the latest styles. Shops bring out new designs every few weeks, so people buy more clothes and wear them only a few times. For many shoppers, this is attractive because the clothes are cheap.',
+  'However, fast fashion has hidden costs. It pollutes the environment. Factories use chemicals to colour clothes, and these chemicals can get into rivers. Clothes made of polyester also send tiny pieces of plastic into the sea when we wash them. Every year, millions of tons of old clothes end up in rubbish dumps.',
+  'Fast fashion can also be unfair to workers. To keep prices low, some factories pay very little and have bad working conditions. Some brands say their new collections are “eco-friendly”, but many people think this is only advertising. A better choice is to buy fewer clothes of good quality and to wear them for longer.'],
+  help:'Word help: polyester = a cloth made from plastic; rubbish dump = a place where rubbish is left.'},
+ t5:{title:'Text 5 (Questions 13–15) — Analytical Exposition: Social Media Affects Teenagers’ Sleep',p:[
+  'In my opinion, social media has a bad effect on teenagers’ sleep.',
+  'First, many teenagers use their phones late at night. They watch videos, chat with friends and read posts for hours, so they go to bed much later than they should. Second, the light from a phone screen makes it harder for the brain to relax, so teenagers need more time to fall asleep. Third, notifications can wake them up during the night. Some students even answer messages at 2 a.m.',
+  'As a result, many teenagers feel tired at school. They find it difficult to concentrate, and their grades can go down.',
+  'In conclusion, social media has a negative effect on teenagers’ sleep, and this can also affect their school life.'],
+  help:'Word help: notification = a message on your phone that tells you something new.'},
+ t6:{title:'Text 6 (Questions 16–18) — Hortatory Exposition: Students Should Learn to Manage Money Early',p:[
+  'Students should learn to manage money before they finish school.',
+  'First, managing money is an important life skill. After graduation, many young people start to work or study far from home, and they have to pay for food, rent and transport by themselves. A student who has never made a budget may spend all his or her money in the first week.',
+  'Second, saving early is a good habit. If a student saves a small amount every month, he or she will have money for unexpected costs or university fees.',
+  'Therefore, schools should teach basic money skills, such as making a budget and saving. Parents can help too by giving their children some pocket money and letting them decide how to use it. If young people learn these skills now, they will feel more confident in the future.'],
+  help:'Word help: rent = the money you pay every month to live in a house or room.'}
+};
+var PARTS = {
+ 1:{name:'Part I · Reading Comprehension',ins:'Read each text carefully and answer the questions that follow.'},
+ 2:{name:'Part II · Vocabulary and Grammar',ins:'Topics: Vocabulary in Context, Noun Phrases, Passive Voice and Conditional Sentences (Types 0, 1 and 2).'},
+ 3:{name:'Part III · Sentence Completion and Logic',ins:'Choose the most appropriate word, phrase or logical conclusion.'}
+};
+function O(a){return a.map(function(t,i){return {k:'ABCDE'[i],t:t};});}
+function MC(n,part,tx,p,o,ctx){return {n:n,type:'mc',part:part,text:tx,prompt:p,opts:O(o),ctx:ctx};}
+function CM(n,part,tx,p,o,ctx){return {n:n,type:'cmc',part:part,text:tx,prompt:p,opts:O(o),ctx:ctx};}
+function TF(n,p,items){return {n:n,type:'tf',part:2,prompt:p,items:items};}
+function MT(n,p,left,right,head){return {n:n,type:'match',part:2,prompt:p,left:left,right:O(right),head:head};}
+
+var Q = [
+ MC(1,1,'t1','What is the writer’s main message?',['Climate change is mostly caused by natural events.','Climate change is a serious problem, and big actions are needed now.','Small actions by individuals are the best way to stop climate change.','Planting trees is the only solution to global warming.','Scientists are still not sure that the Earth is getting warmer.']),
+ MC(2,1,'t1','What can we infer about the countries that have promised to produce less gas?',['They have already stopped using coal, oil and gas.','They do not trust the scientists.','They are producing more gas than before.','They are planting trees in every city.','They still need to act faster.']),
+ CM(3,1,'t1','Which statements are true according to the text? (Choose TWO correct answers)',['Cutting down forests makes climate change worse.','Saving electricity is enough to solve the problem.','Most countries have already reduced their gas.','Governments and big companies should use more clean energy.','Scientists say we can wait a few more years.']),
+ MC(4,1,'t2','What is the writer’s main purpose in this text?',['To explain how AI machines are built.','To show both the benefits and the problems of AI.','To warn people that AI will replace all jobs.','To tell the history of smartphones.','To prove that AI is smarter than humans.']),
+ MC(5,1,'t2','What is the writer’s attitude toward AI?',['The writer is afraid of AI and wants to stop it.','The writer thinks AI is not important.','The writer believes AI will solve every problem.','The writer thinks AI is useful, but people must be careful.','The writer is not sure what AI is.']),
+ CM(6,1,'t2','Which benefits of AI are mentioned in paragraph 2? (Choose TWO correct answers)',['Making smartphones cheaper','Helping doctors find diseases early','Reducing traffic jams in big cities','Giving students all the answers to their homework','Giving students exercises that fit their level']),
+ MC(7,1,'t3','How is paragraph 3 related to paragraph 2?',['It gives more advantages of freelance work.','It explains how apps find customers.','It compares freelancers with doctors.','It tells the history of freelance work.','It gives the other side: the disadvantages of freelance work.']),
+ MC(8,1,'t3','Why is it difficult for many freelancers to plan for the future?',['They do not know how much money they will earn each month.','They have to work for the same company for many years.','Apps like Upwork charge them a lot of money.','They usually get too many paid holidays.','The government does not allow them to work.']),
+ CM(9,1,'t3','Which statements about freelancers are true according to the text? (Choose TWO correct answers)',['They usually work for only one company.','They always earn more money than office workers.','They often decide their own working hours.','They usually do not get health insurance.','They are already protected by the same rules in every country.']),
+ MC(10,1,'t4','What is the main idea of the text?',['Fast fashion is the best choice for people with little money.','Factories should produce clothes even faster.','Fast fashion is cheap, but it causes problems for nature and workers.','Polyester is the most dangerous cloth in the world.','People should only buy clothes from famous designers.']),
+ MC(11,1,'t4','What does the writer suggest about the “eco-friendly” collections of fast fashion brands?',['They solve all the problems of fast fashion.','They may be only advertising and may not change the real problem.','They are always made by well-paid workers.','They are cheaper than other collections.','They are the main reason people buy fewer clothes.']),
+ CM(12,1,'t4','A shopper wants to follow the writer’s advice. Which behaviours match the advice? (Choose TWO correct answers)',['Repairing old clothes instead of throwing them away.','Buying a new outfit every time a trend changes.','Choosing clothes only because they have the lowest price.','Buying “eco-friendly” clothes every month.','Buying fewer clothes that are well made.']),
+ MC(13,1,'t5','What is the writer’s main opinion (thesis) in this text?',['Teenagers should not go to school.','Teenagers need more time to use social media.','Phones help teenagers sleep better.','Sleep is not important for school grades.','Social media has a bad effect on teenagers’ sleep.']),
+ MC(14,1,'t5','The words “First”, “Second” and “Third” in paragraph 2 are used to …',['tell a story in time order.','give the writer’s conclusion.','list the arguments in order.','compare two different things.','describe a place.']),
+ CM(15,1,'t5','Which sentences are arguments that support the writer’s opinion? (Choose TWO correct answers)',['Social media helps teenagers make new friends.','The light from a phone screen makes it harder to relax.','Notifications can wake teenagers up at night.','Some students have a lot of homework.','Teenagers go to school very early in the morning.']),
+ MC(16,1,'t6','What is the purpose of the text?',['To persuade readers that students should learn to manage money early.','To tell a story about a student who lost his money.','To describe how a bank works.','To report news about school fees.','To explain how to find a part-time job.']),
+ MC(17,1,'t6','What will probably happen to a student who has never made a budget and lives far from home?',['He or she will have too much money.','He or she will find it easy to pay the rent.','His or her parents will pay for everything.','He or she may spend all the money too quickly.','He or she will not need to buy food.']),
+ CM(18,1,'t6','Which suggestions does the writer give? (Choose TWO correct answers)',['Schools should teach students how to make a budget.','Students should start saving money only after university.','Parents can give pocket money and let children decide how to use it.','Parents should control everything their children buy.','Students should have a full-time job while they study.']),
+ MT(19,'Match the words from the texts (1–4) with their meanings (A–E). There is one extra meaning.',['1. pollute','2. income','3. concentrate','4. budget'],['a plan that shows how much money you can spend','to give all your attention to one thing','money that you get regularly, for example from a job','not treating people in a right or equal way','to make air, water or land dirty']),
+ TF(20,'Noun phrases. Choose True if the order of adjectives is correct, or False if it is incorrect.',['He is wearing a red big jacket.','She bought a small round wooden table.','They live in a brick old beautiful house.','My grandmother has an old Chinese silk scarf.']),
+ TF(21,'Passive voice. Choose True if the passive construction is correct, or False if it is incorrect.',['The windows have cleaned this morning.','The homework must be finished before Monday.','The new library was opened by the mayor last week.','Dinner is being cook by my father at the moment.']),
+ TF(22,'Conditional sentences (Type 0 and Type 1). Choose True if the tense combination is correct, or False if it is incorrect.',['If you mix blue and yellow, you get green. (Type 0)','Water boils if you will heat it to 100 degrees Celsius. (Type 0)','If Dina studies hard, she passed the test. (Type 1)','If it is sunny tomorrow, we will go to the beach. (Type 1)']),
+ TF(23,'Conditional sentences (Type 2). Choose True if the sentence is grammatically correct, or False if it is incorrect.',['If she knew the answer, she will tell us.','We would buy a bigger house if we will win the lottery.','If I had a bicycle, I would ride to school.','If he were taller, he would play basketball.']),
+ TF(24,'Combined structures (noun phrase, passive voice and conditionals). Choose True if the sentence is grammatically correct, or False if it is incorrect.',['If the old wooden bridge is damaged, it will be repaired by the city.','A black beautiful dress would be bought by Sinta if she had enough money.','If the plants are watered every day, they grow quickly.','The new school hall would be build faster if there were more workers.']),
+ MT(25,'Match the beginning of each sentence (1–4) with the correct ending (A–E). Think about both grammar and meaning. There is one extra ending.',['1. If you heat ice, ______','2. If I find your phone, ______','3. If I had a million rupiah, ______','4. If Rani doesn’t hurry, ______'],['she will miss the bus.','it melts.','I would start a small business.','I will call you.','she would miss the bus.']),
+ CM(26,2,null,'Which sentences are correct second conditional sentences (Type 2)? (Choose TWO correct answers)',['If I have a car, I would drive to school every day.','If we win the match, we will celebrate.','If Maya had a laptop, she would finish her work faster.','If he will study harder, he would pass the exam.','They would help you if they knew about the problem.']),
+ MC(27,3,null,'Choose the best connector so that the ideas are logical.',['Therefore','In addition','For example','However','As a result'],['Dewi studied hard for the English test. ____, she did not get a good score.']),
+ CM(28,3,null,'Which words can complete the sentence correctly? (Choose TWO correct answers)',['Because','Although','Despite','Even though','So'],['“____ he was very tired, he finished his homework.”']),
+ TF(29,'Connectors. Choose True if the connector is used correctly, or False if it is incorrect.',['We stayed at home because of the rain.','I couldn’t sleep, so I read a book.','Despite she was ill, she came to school.','Rina likes sports. However, she doesn’t like swimming.']),
+ MT(30,'Language of exposition texts. Match each expression (1–4) with its function (A–E). There is one extra function.',['1. “In my opinion, …”','2. “First, … Second, … Third, …”','3. “Schools should teach …”','4. “In conclusion, …”'],['restates the main opinion at the end','lists arguments in order','states the writer’s opinion','gives an example','gives a recommendation or advice']),
+ MC(31,3,null,'Rina says: “I always feel sleepy in class because I use my phone until midnight.” Which advice is grammatically correct and suitable for Rina?',['If you put your phone away at 10 p.m., you will sleep better.','If you will put your phone away at 10 p.m., you sleep better.','If I am you, I would put my phone away at 10 p.m.','If I were you, I will put my phone away at 10 p.m.','If you put your phone away at 10 p.m., you would slept better.']),
+ MC(32,3,null,'Which of the following is the most logical conclusion?',['Solar power is the most expensive energy source.','All energy sources that reduce emissions are solar.','Solar power reduces carbon emissions.','Fossil fuels are better than solar power.','Solar power cannot be used at night.'],['Premise 1: All renewable energy sources reduce carbon emissions.','Premise 2: Solar power is a renewable energy source.','Word help: renewable energy = energy from sources that do not finish, such as the sun and the wind; carbon emissions = gases such as CO₂ that go into the air.'])
+];
+// Q19 memakai daftar makna; Q25/Q30 sama. Q26 berada di Part II, Q27-32 di Part III.
+
+/* ================= UTIL ================= */
+function $(s){return document.querySelector(s);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function pad(n){return n<10?'0'+n:''+n;}
+var memStore=null;
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){memStore=JSON.stringify(S);}}
+function load(){try{var v=localStorage.getItem(STORE);if(v)return JSON.parse(v);}catch(e){}return memStore?JSON.parse(memStore):null;}
+function uid(){return 's'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function show(id){['start','test','end'].forEach(function(x){$('#'+x).hidden=(x!==id);});window.scrollTo(0,0);}
+
+/* ================= STATE ================= */
+var S=null, timerId=null, away=false, tFlag=false, tickLast=-1, sendTries=0, sendTimer=null;
+function running(){return S&&S.status==='running';}
+
+/* ================= MODAL ================= */
+var modalCfg=null;
+function openModal(cfg){
+  modalCfg=cfg;
+  var m=$('#modal');m.className='modal '+(cfg.tone||'info');
+  $('#m-t').textContent=cfg.title;
+  var b=$('#m-b');b.innerHTML='';
+  cfg.body.forEach(function(x){if(typeof x==='string'){b.appendChild(el('p',null,x));}else b.appendChild(x);});
+  var a=$('#m-a');a.innerHTML='';
+  cfg.actions.forEach(function(ac){
+    var bt=el('button','btn'+(ac.cls?' '+ac.cls:''),ac.label);
+    bt.addEventListener('click',function(){if(bt.disabled)return;closeModal();if(ac.fn)ac.fn();});
+    ac.node=bt;a.appendChild(bt);
+  });
+  $('#back').hidden=false;
+  syncModal();
+  setTimeout(function(){m.focus();},0);
+}
+function closeModal(){$('#back').hidden=true;modalCfg=null;}
+function syncModal(){
+  if(!modalCfg)return;
+  modalCfg.actions.forEach(function(ac){if(ac.needsClean&&ac.node)ac.node.disabled=tFlag;});
+}
+
+/* ================= SOAL: RENDER ================= */
+function typeTag(q){return {mc:'Pilih satu jawaban',cmc:'Pilih DUA jawaban',tf:'Benar / Salah per pernyataan',match:'Pasangkan'}[q.type];}
+function ans(n){return S.answers[n];}
+function isComplete(q){
+  var a=ans(q.n);if(!a)return false;
+  if(q.type==='mc')return !!a;
+  if(q.type==='cmc')return a.length===2;
+  return a.length===4&&a.every(function(x){return x;});
+}
+function isPartial(q){
+  var a=ans(q.n);if(!a)return false;
+  if(q.type==='mc')return false;
+  if(q.type==='cmc')return a.length===1;
+  return a.some(function(x){return x;})&&!isComplete(q);
+}
+
+function renderQ(){
+  var q=Q[S.cur];
+  var area=$('#qarea');area.innerHTML='';
+  area.className='qarea'+(q.text?' split':'');
+  if(q.text){
+    var T=TEXTS[q.text];var tc=el('section','card text');
+    tc.appendChild(el('h3',null,T.title));
+    T.p.forEach(function(p){tc.appendChild(el('p',null,p));});
+    if(T.help)tc.appendChild(el('div','help',T.help));
+    area.appendChild(tc);
+  }
+  var card=el('section','card');
+  var pt=PARTS[q.part];
+  card.appendChild(el('div','part',pt.name));
+  var head=el('div','qhead');
+  head.appendChild(el('span','qnum','Soal '+q.n+' dari '+Q.length));
+  head.appendChild(el('span','tag',typeTag(q)));
+  var fl=el('button','flag'+(S.flags[q.n]?' on':''),S.flags[q.n]?'Ditandai ragu-ragu':'Tandai ragu-ragu');
+  fl.type='button';
+  fl.addEventListener('click',function(){S.flags[q.n]=!S.flags[q.n];save();renderQ();renderSide();});
+  head.appendChild(fl);
+  card.appendChild(head);
+  if(q.n===1||q.n===19||q.n===27){var ins=el('div','hint',pt.ins);ins.style.margin='-4px 0 12px';card.appendChild(ins);}
+  card.appendChild(el('p','prompt',q.prompt));
+  if(q.ctx){var c=el('div','ctx');q.ctx.forEach(function(x){c.appendChild(el('p',null,x));});card.appendChild(c);}
+  var body=el('div');card.appendChild(body);
+  if(q.type==='mc')buildMC(q,body);
+  else if(q.type==='cmc')buildCMC(q,body);
+  else if(q.type==='tf')buildTF(q,body);
+  else buildMatch(q,body);
+
+  var nav=el('div','nav');
+  var pv=el('button','btn','← Sebelumnya');pv.type='button';pv.disabled=S.cur===0;
+  pv.addEventListener('click',function(){go(S.cur-1);});
+  var nx=el('button','btn primary',S.cur===Q.length-1?'Ke ringkasan':'Berikutnya →');nx.type='button';
+  nx.addEventListener('click',function(){if(S.cur===Q.length-1)confirmFinish();else go(S.cur+1);});
+  nav.appendChild(pv);nav.appendChild(nx);card.appendChild(nav);
+  area.appendChild(card);
+}
+function buildMC(q,body){
+  var g=el('div','opts');g.setAttribute('role','radiogroup');
+  q.opts.forEach(function(o){
+    var lb=el('label','opt'+(ans(q.n)===o.k?' sel':''));
+    var inp=document.createElement('input');inp.type='radio';inp.name='q'+q.n;inp.value=o.k;inp.checked=ans(q.n)===o.k;
+    inp.addEventListener('change',function(){S.answers[q.n]=o.k;save();renderQ();renderSide();});
+    lb.appendChild(inp);lb.appendChild(el('span','k',o.k));lb.appendChild(el('span',null,o.t));g.appendChild(lb);
+  });
+  body.appendChild(g);
+}
+function buildCMC(q,body){
+  var g=el('div','opts');var cur=ans(q.n)||[];
+  var hint=el('div','hint',cur.length===2?'Dua jawaban terpilih.':'Pilih tepat dua jawaban ('+cur.length+'/2).');
+  q.opts.forEach(function(o){
+    var on=cur.indexOf(o.k)>-1;
+    var lb=el('label','opt'+(on?' sel':''));
+    var inp=document.createElement('input');inp.type='checkbox';inp.value=o.k;inp.checked=on;
+    inp.addEventListener('change',function(){
+      var a=(ans(q.n)||[]).slice();var i=a.indexOf(o.k);
+      if(inp.checked){
+        if(a.length>=2){inp.checked=false;hint.className='hint bad';hint.textContent='Maksimal dua jawaban. Hapus salah satu pilihan lebih dulu.';return;}
+        a.push(o.k);
+      }else if(i>-1)a.splice(i,1);
+      a.sort();S.answers[q.n]=a;save();renderQ();renderSide();
+    });
+    lb.appendChild(inp);lb.appendChild(el('span','k',o.k));lb.appendChild(el('span',null,o.t));g.appendChild(lb);
+  });
+  body.appendChild(g);body.appendChild(hint);
+}
+function buildTF(q,body){
+  var g=el('div','tf');var cur=ans(q.n)||['','','',''];
+  q.items.forEach(function(t,i){
+    var row=el('div','tfrow');
+    row.appendChild(el('div','st',(i+1)+'. '+t));
+    var seg=el('div','seg');
+    [['T','True'],['F','False']].forEach(function(v){
+      var lb=document.createElement('label');
+      var inp=document.createElement('input');inp.type='radio';inp.name='q'+q.n+'_'+i;inp.value=v[0];inp.checked=cur[i]===v[0];
+      inp.addEventListener('change',function(){
+        var a=(ans(q.n)||['','','','']).slice();a[i]=v[0];S.answers[q.n]=a;save();renderSide();
+      });
+      lb.appendChild(inp);lb.appendChild(el('span',null,v[1]));seg.appendChild(lb);
+    });
+    row.appendChild(seg);g.appendChild(row);
+  });
+  body.appendChild(g);
+}
+function buildMatch(q,body){
+  var pool=el('div','pool');
+  q.right.forEach(function(o){var d=el('div');d.appendChild(el('b',null,o.k+'.'));d.appendChild(el('span',null,o.t));pool.appendChild(d);});
+  body.appendChild(pool);
+  var cur=(ans(q.n)||['','','','']).slice();var selects=[];
+  function refresh(){
+    selects.forEach(function(s,i){
+      Array.prototype.forEach.call(s.options,function(op){
+        op.disabled=!!op.value&&cur.indexOf(op.value)>-1&&cur[i]!==op.value;
+      });
+    });
+  }
+  q.left.forEach(function(t,i){
+    var row=el('div','mrow');row.appendChild(el('div',null,t));
+    var s=document.createElement('select');s.setAttribute('aria-label','Jawaban untuk '+t);
+    var b=document.createElement('option');b.value='';b.textContent='Pilih…';s.appendChild(b);
+    q.right.forEach(function(o){var op=document.createElement('option');op.value=o.k;op.textContent=o.k;s.appendChild(op);});
+    s.value=cur[i]||'';
+    s.addEventListener('change',function(){cur[i]=s.value;S.answers[q.n]=cur.slice();save();refresh();renderSide();});
+    selects.push(s);row.appendChild(s);body.appendChild(row);
+  });
+  refresh();
+}
+function go(i){S.cur=Math.max(0,Math.min(Q.length-1,i));save();renderQ();renderSide();window.scrollTo(0,0);}
+
+function renderSide(){
+  var g=$('#grid');g.innerHTML='';var done=0;
+  Q.forEach(function(q,i){
+    var c=isComplete(q);if(c)done++;
+    var b=el('button',(c?'done':isPartial(q)?'half':'')+(i===S.cur?' cur':'')+(S.flags[q.n]?' fl':''),String(q.n));
+    b.type='button';b.setAttribute('aria-label','Soal '+q.n+(c?', lengkap':'')+(S.flags[q.n]?', ragu-ragu':''));
+    b.addEventListener('click',function(){go(i);});g.appendChild(b);
+  });
+  $('#pbar').style.width=(done/Q.length*100)+'%';
+  $('#ptxt').textContent=done+' dari '+Q.length+' soal lengkap';
+}
+function renderViol(){
+  var n=S?S.viol.length:0;
+  Array.prototype.forEach.call($('#dots').children,function(d,i){d.className=i<n?'on':'';});
+}
+
+/* ================= TIMER ================= */
+function tick(){
+  if(!running())return;
+  var left=Math.max(0,Math.ceil((S.deadline-Date.now())/1000));
+  if(left!==tickLast){
+    tickLast=left;var t=$('#timer');
+    t.textContent=pad(Math.floor(left/60))+':'+pad(left%60);
+    t.className='timer'+(left<=300?' crit':left<=600?' low':'');
+  }
+  if(left<=0)finish('Waktu habis','timeout');
+}
+
+/* ================= PELANGGARAN ================= */
+var REASON={
+ tab:'Anda meninggalkan halaman tes (berpindah atau membuka tab lain).',
+ window:'Anda meninggalkan jendela tes (berpindah ke aplikasi atau jendela lain).',
+ translate:'Terdeteksi terjemahan otomatis (auto-translate). Pilih “Tampilkan versi asli” atau matikan terjemahan, lalu tombol di bawah akan aktif.',
+ reload:'Halaman tes dimuat ulang atau sempat ditutup saat tes berjalan.'
+};
+var LABEL={tab:'Pindah/buka tab lain',window:'Meninggalkan jendela tes',translate:'Auto-translate',reload:'Halaman dimuat ulang/ditutup'};
+function violation(type){
+  if(!running())return;
+  if(Date.now()-S.start<1500&&type!=='reload')return;
+  S.viol.push({t:Date.now(),type:LABEL[type]});save();renderViol();
+  var n=S.viol.length;
+  if(n>MAX_WARN){finish('Dihentikan otomatis (pelanggaran ke-4)','violation');return;}
+  present(n,type);
+}
+function present(n,type){
+  var last=n===MAX_WARN;
+  var chance=el('p');var sp=el('span','chance',last?'Ini peringatan terakhir':'Sisa peringatan: '+(MAX_WARN-n));chance.appendChild(sp);
+  openModal({tone:'warn',title:'Peringatan '+n+' dari '+MAX_WARN,
+    body:[REASON[type],last?'Pelanggaran berikutnya akan menyelesaikan tes secara otomatis dan jawaban Anda langsung dikirim.':'Pelanggaran ke-4 akan menyelesaikan tes secara otomatis.',chance],
+    actions:[{label:'Saya mengerti, lanjutkan tes',cls:'primary',needsClean:type==='translate'}]});
+}
+/* tinggalkan halaman: blur + hidden dihitung satu kali sampai pengguna kembali */
+function leave(){
+  if(!running()||away)return;
+  away=true;
+  violation(document.hidden?'tab':'window');
+}
+function back(){away=false;}
+document.addEventListener('visibilitychange',function(){if(document.hidden)leave();else back();});
+window.addEventListener('blur',function(){setTimeout(function(){if(!document.hasFocus())leave();},350);});
+window.addEventListener('focus',back);
+['pointerdown','keydown','mousemove'].forEach(function(ev){document.addEventListener(ev,function(){if(!document.hidden&&document.hasFocus())back();},{passive:true});});
+
+/* deteksi auto-translate */
+function isTranslated(){
+  var h=document.documentElement;
+  if(/translated-(ltr|rtl)/.test(h.className))return true;
+  var lg=(h.getAttribute('lang')||'en').toLowerCase();if(lg.indexOf('en')!==0)return true;
+  if(document.querySelector('.skiptranslate,#goog-gt-tt,font[style*="vertical-align"]'))return true;
+  var c=document.getElementById('canary');if(c&&c.textContent.trim()!==CANARY)return true;
+  return false;
+}
+var mo=null;
+function checkTranslate(){
+  var t=isTranslated();
+  if(t&&!tFlag){tFlag=true;$('#tr-note').hidden=false;if(running())violation('translate');updStart();}
+  else if(!t&&tFlag){tFlag=false;$('#tr-note').hidden=true;updStart();}
+  syncModal();
+}
+var mt=null;function schedCheck(){clearTimeout(mt);mt=setTimeout(checkTranslate,150);}
+mo=new MutationObserver(schedCheck);
+mo.observe(document.documentElement,{attributes:true,attributeFilter:['class','lang','translate']});
+mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+setInterval(checkTranslate,1500);
+
+/* penghalang salin / klik kanan / seret */
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(function(ev){
+  document.addEventListener(ev,function(e){var t=e.target;if(t&&t.tagName==='INPUT'&&t.type==='text')return;e.preventDefault();});
+});
+document.addEventListener('keydown',function(e){
+  if(!running())return;
+  var k=(e.key||'').toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&['c','x','p','s','u','a','f'].indexOf(k)>-1)e.preventDefault();
+  if(e.key==='F12'||e.key==='PrintScreen')e.preventDefault();
+});
+window.addEventListener('beforeunload',function(e){if(running()){e.preventDefault();e.returnValue='';}});
+
+/* ================= ALUR ================= */
+function updStart(){var b=$('#go');if(b)b.disabled=tFlag;}
+function startTest(){
+  var nm=$('#nm').value.trim(),kl=$('#kl').value.trim(),er=$('#serr');
+  if(tFlag){er.textContent='Matikan terjemahan otomatis lebih dulu.';return;}
+  if(nm.length<3){er.textContent='Isi nama lengkap.';$('#nm').focus();return;}
+  if(!kl){er.textContent='Isi kelas / nomor absen.';$('#kl').focus();return;}
+  if(!$('#ag').checked){er.textContent='Centang persetujuan aturan tes.';return;}
+  er.textContent='';
+  var now=Date.now();
+  S={sid:uid(),name:nm,kelas:kl,start:now,deadline:now+DURATION*1000,answers:{},flags:{},cur:0,viol:[],status:'running',sent:false,payload:null};
+  save();beginTest(false);
+}
+function beginTest(resumed){
+  show('test');
+  $('#who').textContent=S.name+' · '+S.kelas;
+  renderViol();renderQ();renderSide();tickLast=-1;
+  clearInterval(timerId);timerId=setInterval(tick,250);tick();
+  if(resumed&&running()){
+    var v=S.viol[S.viol.length-1];
+    /* browser memicu 'hidden' saat halaman ditutup/dimuat ulang: jangan hitung dua kali */
+    if(v&&Date.now()-v.t<5000&&v.type!==LABEL.reload&&v.type!==LABEL.translate)present(S.viol.length,'reload');
+    else violation('reload');
+  }
+}
+function enc(q){
+  var a=ans(q.n);
+  if(q.type==='mc')return a||'-';
+  if(q.type==='cmc')return a&&a.length?a.slice().sort().join(','):'-';
+  return (a||['','','','']).map(function(x){return x||'-';}).join(',');
+}
+function finish(label,reason){
+  if(!running())return;
+  S.status='done';S.reason=reason;S.statusLabel=label;S.end=Date.now();
+  clearInterval(timerId);closeModal();
+  var jw={};Q.forEach(function(q){jw[q.n]=enc(q);});
+  S.payload={sid:S.sid,name:S.name,kelas:S.kelas,status:label,mulai:S.start,selesai:S.end,
+    durasiDetik:Math.round((Math.min(S.end,S.deadline)-S.start)/1000),pelanggaran:S.viol,jawaban:jw};
+  save();showEnd();send();
+}
+function confirmFinish(){
+  var kosong=Q.filter(function(q){return !isComplete(q);}).length;
+  var ragu=Q.filter(function(q){return S.flags[q.n];}).length;
+  var msg=[kosong?kosong+' soal belum lengkap dijawab.':'Semua soal sudah dijawab.'];
+  if(ragu)msg.push(ragu+' soal masih ditandai ragu-ragu.');
+  msg.push('Setelah dikirim, jawaban tidak bisa diubah.');
+  openModal({tone:'info',title:'Selesaikan tes?',body:msg,actions:[
+    {label:'Kembali ke soal'},
+    {label:'Ya, kirim jawaban',cls:'primary',fn:function(){finish('Selesai (siswa)','manual');}}]});
+}
+$('#fin').addEventListener('click',confirmFinish);
+
+/* ================= LAYAR AKHIR & PENGIRIMAN ================= */
+function showEnd(){
+  show('end');
+  var h=$('#end-h'),m=$('#end-msg');
+  if(S.reason==='timeout'){h.textContent='Waktu habis';m.textContent='Waktu 75 menit telah selesai. Jawaban yang sudah terisi dikirim otomatis.';}
+  else if(S.reason==='violation'){h.textContent='Tes diselesaikan otomatis';m.textContent='Anda melakukan pelanggaran ke-4, sehingga tes dihentikan dan jawaban yang sudah terisi dikirim otomatis.';}
+  else{h.textContent='Tes selesai';m.textContent='Terima kasih sudah mengerjakan dengan jujur.';}
+  var kv=$('#end-kv');kv.innerHTML='';
+  function row(k,v){kv.appendChild(el('dt',null,k));kv.appendChild(el('dd',null,v));}
+  var dur=S.payload?S.payload.durasiDetik:0;
+  row('Nama',S.name);row('Kelas / absen',S.kelas);row('Waktu dipakai',Math.floor(dur/60)+' menit '+(dur%60)+' detik');
+  row('Pelanggaran',S.viol.length+' kali');
+  renderSend();
+}
+function renderSend(msg){
+  var st=$('#end-st');st.innerHTML='';st.className='status';
+  if(S.sent){
+    st.className='status ok';
+    st.appendChild(el('span',null,'✓'));
+    var t='Jawaban Anda sudah tersimpan.';
+    if(S.demo)t='Mode uji coba: data tidak dikirim karena URL Web App belum diisi.';
+    if(S.skor!=null)t+=' Skor: '+S.skor+'.';
+    st.appendChild(el('span',null,t));$('#bk').hidden=true;
+  }else{
+    st.appendChild(el('span','spin'));
+    st.appendChild(el('span',null,msg||'Mengirim jawaban… jangan tutup halaman ini.'));
+    if(sendTries>=2){
+      $('#bk').hidden=false;$('#bk-t').value=btoa(unescape(encodeURIComponent(JSON.stringify(S.payload))));
+    }
+  }
+}
+var GAS_URL='https://script.google.com/macros/s/AKfycbz0KIc4Vrma_ygLRhiGxr3Z6Zd-W7tuRRT5z2bFYSPIBA-6ee38KWZtePQDyujuE_qk/exec
+'; // URL Web App Apps Script (berakhiran /exec)
+function onSent(r){S.sent=true;S.skor=(r&&r.skor!=null)?r.skor:null;save();renderSend();}
+function onFail(){
+  var wait=Math.min(20,3*sendTries);renderSend('Gagal terhubung. Mencoba lagi dalam '+wait+' detik… jangan tutup halaman ini.');
+  sendTimer=setTimeout(send,wait*1000);
+}
+function send(){
+  clearTimeout(sendTimer);
+  if(!S||!S.payload||S.sent)return;
+  var hasGAS=typeof google!=='undefined'&&google.script&&google.script.run;
+  var hasUrl=GAS_URL&&GAS_URL.indexOf('https://script.google.com/')===0;
+  if(!hasGAS&&!hasUrl){S.sent=true;S.demo=true;save();renderSend();try{console.log('PAYLOAD',JSON.stringify(S.payload));}catch(e){}return;}
+  sendTries++;
+  if(hasGAS){
+    google.script.run.withSuccessHandler(onSent).withFailureHandler(onFail).submitResult(S.payload);
+    return;
+  }
+  // Dari GitHub Pages: POST text/plain agar tidak memicu preflight CORS
+  fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(S.payload),redirect:'follow'})
+    .then(function(res){return res.json();})
+    .then(function(r){if(r&&r.ok)onSent(r);else onFail();})
+    .catch(onFail);
+}
+$('#bk-r').addEventListener('click',function(){sendTries=0;send();renderSend();});
+$('#bk-c').addEventListener('click',function(){
+  var t=$('#bk-t');t.select();
+  try{navigator.clipboard.writeText(t.value).catch(function(){document.execCommand('copy');});}catch(e){try{document.execCommand('copy');}catch(_){}}
+});
+
+/* ================= BOOT ================= */
+$('#go').addEventListener('click',startTest);
+S=load();
+if(S&&S.status==='done'){showEnd();if(!S.sent)send();}
+else if(S&&S.status==='running'){
+  if(Date.now()>=S.deadline){S.viol=S.viol||[];beginTest(false);}   // tick() akan menutup: waktu habis
+  else beginTest(true);
+}else{S=null;show('start');}
+checkTranslate();
+})();
+</script>
+</body>
+</html>
